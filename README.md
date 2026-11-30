@@ -1,7 +1,7 @@
 # Todolist
 Todolist를 python으로 구현한 프로그램. 아래 내용은 guide.txt에 있음
 
-#1. Todolist
+# 1. Todolist
 -> to do list 프로그램이다. 중앙에 입력한 항목들이 위치하고 그 밑에 동작 입력칸이 있다
 -> 항목들은 외부 항목 파일애 저장되며 프로그램을 종료 후 재 시작하여도 그 항목이 저장돼 있어 다시 출력된다.
 
