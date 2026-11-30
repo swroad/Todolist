@@ -1,10 +1,11 @@
 import json                # 프로그램 시작 전 사전 작업
 import os
 
+
 def show_task_list():
     print(f"{DIM}ToDoList_v1.0.1{RESET}\n")
     if not tasks["tasks"]:               # 빈 리스트면 True
-        print("No tasks available.")
+        print("\033[2;3mNo tasks available.\033[0m")
     else:
         for count, task in enumerate(tasks["tasks"], start=1):
                 if task["status"] == "done":
@@ -14,6 +15,7 @@ def show_task_list():
                     
 def clear_window():
     os.system("cls" if os.name == "nt" else "clear")
+    print("\033[3J", end="", flush=True)      # 스크롤백까지 지우기
 
 def reset():                #화면 리셋 함수
     clear_window()
@@ -42,7 +44,7 @@ if not os.path.exists(FILE):              # 파일이 없으면
     clear_window()
     print(guide)
     exit_guide = input("\nsure to guide? (press Enter) :")
-    reset()
+    clear_window()
 
 with open(FILE, "r", encoding="utf-8") as f:
     tasks = json.load(f)                  # 파일 읽기
@@ -63,7 +65,7 @@ while True:                               #프로그램 시작
         print("\nchoice : (a / d / c / e (exit) / g (guide) ) : ")
         to_do = msvcrt.getwch()
     else:
-        to_do = input("\nchoice (a / d / c / exit / guide) : ")
+        to_do = input("\nchoice ( a / d / c / e (exit) / g (guide) ) : ")
     
     reset()
 
@@ -73,7 +75,7 @@ while True:                               #프로그램 시작
             clear_window()
             print(guide)
             exit_guide = input("\nsure to guide? (press Enter) :")
-            reset()
+            clear_window()
             
         case "a":
             while True:
