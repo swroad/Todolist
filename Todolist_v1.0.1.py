@@ -21,7 +21,7 @@ def reset():                #화면 리셋 함수
 
 def save():                    #저장 함수
     with open(FILE, "w", encoding="utf-8") as f:
-                    json.dump(tasks, f, ensure_ascii=False, indent=2)
+        json.dump(tasks, f, ensure_ascii=False, indent=2)
 
 clear_window()
 
@@ -33,12 +33,16 @@ DIM = "\033[2m"
 tasks = {"tasks": []}                    # tasks 딕셔너리 생성
 FILE = "tasks_v1.0.json"
 
+with open("guide.txt", "r", encoding="utf-8") as f:
+    guide = f.read()
+
 if not os.path.exists(FILE):              # 파일이 없으면
     with open(FILE, "w", encoding="utf-8") as f:
         json.dump(tasks, f)               # 빈 리스트로 만들기
     clear_window()
-    print("guide")
+    print(guide)
     exit_guide = input("\nsure to guide? (press Enter) :")
+    reset()
 
 with open(FILE, "r", encoding="utf-8") as f:
     tasks = json.load(f)                  # 파일 읽기
@@ -55,7 +59,8 @@ while True:                               #프로그램 시작
         
     
     if os.name =="nt":
-        print("\nchoice : (a / d / c / e (exit) / g (guide) : ")
+        import msvcrt
+        print("\nchoice : (a / d / c / e (exit) / g (guide) ) : ")
         to_do = msvcrt.getwch()
     else:
         to_do = input("\nchoice (a / d / c / exit / guide) : ")
@@ -66,8 +71,9 @@ while True:                               #프로그램 시작
     
         case "guide" | "g":
             clear_window()
-            print("wait for later :)")
+            print(guide)
             exit_guide = input("\nsure to guide? (press Enter) :")
+            reset()
             
         case "a":
             while True:
@@ -119,6 +125,14 @@ while True:                               #프로그램 시작
 #---------------------------
 # 패치노트
 #---------------------------
+# v1.0.0
+#---------------------------
+# 1. add, delete, change, exit 기능 구현
+# 2. 항목이 외부 파일에 저장됨
+# 3. 리스트가 항상 위에 떠 있음
+# 4. 외부 저장 파일이 없을 새로 생성
+# 5. 항목 완료 표시 기능 구현
+#---------------------------
 # v1.0.1 변경사항
 #
 # 1. add 모드를 연속하는 기능 추가
@@ -132,7 +146,7 @@ while True:                               #프로그램 시작
 #---------------------------
 # v1.0.2
 #
-# 1. 저장할때 번호 붙여서 체크나 삭제시 편리하게
+# 1. 번호를 통해 체크나 삭제시 편리하게 변경
 # 2. 가이드 작성 및 처음 사용자에게 가이드 표시
 # 3. 전체삭제 옵션 추가
 #---------------------------
